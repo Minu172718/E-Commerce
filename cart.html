@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart</title>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+
+  <style>
+    .cart-img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .total-box {
+      padding: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="blue">
+  <div class="nav-wrapper">
+    <a class="brand-logo center">Your Cart</a>
+    <ul class="right">
+      <li><a href="products.html">Products</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div id="cart-items"></div>
+
+  <!-- TOTAL -->
+  <div class="card total-box center">
+    <h5>Total: ₹<span id="total">0</span></h5>
+    <button class="btn green">Checkout</button>
+  </div>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Convert cart to quantity format
+let grouped = {};
+
+cart.forEach(p => {
+  if(grouped[p.id]){
+    grouped[p.id].qty++;
+  } else {
+    grouped[p.id] = {...p, qty:1};
+  }
+});
+
+function render(){
+  let html = "";
+  let total = 0;
+
+  Object.values(grouped).forEach((item, index) => {
+    total += item.price * item.qty;
+
+    html += `
+    <div class="card">
+      <div class="card-content row" style="display:flex;align-items:center;">
+
+        <div class="col s3">
+          <img src="${item.img}" class="cart-img">
+        </div>
+
+        <div class="col s3">
+          <b>${item.name}</b><br>
+          ₹${item.price}
+        </div>
+
+        <div class="col s3">
+          <button onclick="changeQty(${item.id}, -1)" class="btn-small red">-</button>
+          ${item.qty}
+          <button onclick="changeQty(${item.id}, 1)" class="btn-small green">+</button>
+        </div>
+
+        <div class="col s3 right-align">
+          <i class="material-icons red-text" onclick="removeItem(${item.id})">delete</i>
+        </div>
+
+      </div>
+    </div>
+    `;
+  });
+
+  document.getElementById("cart-items").innerHTML = html || "<p>Cart is empty</p>";
+  document.getElementById("total").innerText = total;
+}
+
+// Increase / decrease quantity
+function changeQty(id, change){
+  if(grouped[id]){
+    grouped[id].qty += change;
+
+    if(grouped[id].qty <= 0){
+      delete grouped[id];
+    }
+  }
+
+  updateStorage();
+  render();
+}
+
+// Remove item
+function removeItem(id){
+  delete grouped[id];
+  updateStorage();
+  render();
+}
+
+// Sync back to localStorage
+function updateStorage(){
+  let newCart = [];
+
+  Object.values(grouped).forEach(item => {
+    for(let i=0;i<item.qty;i++){
+      newCart.push(item);
+    }
+  });
+
+  localStorage.setItem("cart", JSON.stringify(newCart));
+}
+
+render();
+</script>
+
+</body>
+</html>

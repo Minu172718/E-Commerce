@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Home</title>
+
+  <!-- Materialize + Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f5f5f5;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1607083206968-13611e3d76db') center;
+      background-size: cover;
+      height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🔒 LOGIN PROTECTION -->
+<script>
+if(!localStorage.getItem("user")){
+  window.location.href = "index.html";
+}
+</script>
+
+<!-- NAVBAR -->
+<nav class="blue">
+  <div class="nav-wrapper">
+    <a class="brand-logo center">E-Shop</a>
+
+    <ul class="right">
+      <li><a href="products.html">Products</a></li>
+      <li><a href="cart.html">Cart</a></li>
+
+      <!-- LOGOUT -->
+      <li>
+        <a href="#" onclick="logout()">
+          <i class="material-icons left">logout</i>Logout
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h4>Mega Sale 🔥</h4>
+  <p>Up to 50% OFF on all products</p>
+  <a href="products.html" class="btn orange">Shop Now</a>
+</div>
+
+<!-- STATS -->
+<div class="blue white-text center" style="padding:20px;">
+  <div class="row" style="margin:0;">
+    <div class="col s4">
+      <h5>10K+</h5>
+      <p>Customers</p>
+    </div>
+    <div class="col s4">
+      <h5>500+</h5>
+      <p>Products</p>
+    </div>
+    <div class="col s4">
+      <h5>24/7</h5>
+      <p>Support</p>
+    </div>
+  </div>
+</div>
+
+<!-- LOGOUT FUNCTION -->
+<script>
+function logout(){
+  localStorage.removeItem("user");
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

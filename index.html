@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+    }
+
+    .left {
+      flex: 1;
+      background: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30') center/cover;
+    }
+
+    .right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f5f5;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 400px;
+    }
+
+    @media(max-width:768px){
+      body{flex-direction:column;}
+      .left{height:200px;}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="left"></div>
+
+<div class="right">
+  <div class="card">
+
+    <h5 class="center">Login</h5>
+
+    <div class="input-field">
+      <input id="email" type="email">
+      <label>Email</label>
+    </div>
+
+    <div class="input-field">
+      <input id="password" type="password">
+      <label>Password</label>
+    </div>
+
+    <button class="btn blue" onclick="login()" style="width:100%">Login</button>
+
+  </div>
+</div>
+
+<script>
+function login(){
+  let email=document.getElementById("email").value;
+  let pass=document.getElementById("password").value;
+
+  if(email && pass){
+    localStorage.setItem("user","true");
+    window.location.href="home.html";
+  } else {
+    alert("Enter details");
+  }
+}
+</script>
+
+</body>
+</html>

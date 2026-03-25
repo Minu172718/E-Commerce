@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+
+  <style>
+    .card img{height:150px;object-fit:cover;}
+  </style>
+</head>
+
+<body>
+
+<nav class="blue">
+  <div class="nav-wrapper">
+    <a class="brand-logo center">Products</a>
+    <ul class="right">
+      <li><a href="cart.html">Cart (<span id="count">0</span>)</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="row" id="list"></div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"Shoes",price:2000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff"},
+{id:2,name:"Watch",price:3500,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30"},
+{id:3,name:"Bag",price:1500,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3"},
+{id:4,name:"Headphones",price:2500,img:"https://images.unsplash.com/photo-1518444065439-e933c06ce9cd"},
+{id:5,name:"T-Shirt",price:999,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"},
+{id:6,name:"Laptop",price:55000,img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8"}
+];
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+function load(){
+document.getElementById("count").innerText=cart.length;
+
+let html="";
+products.forEach(p=>{
+html+=`
+<div class="col s12 m6 l3">
+<div class="card small">
+<div class="card-image"><img src="${p.img}"></div>
+<div class="card-content">${p.name}<br>₹${p.price}</div>
+<div class="card-action center">
+<button class="btn blue" onclick="add(${p.id})">Add</button>
+</div>
+</div>
+</div>`;
+});
+document.getElementById("list").innerHTML=html;
+}
+
+function add(id){
+let p=products.find(x=>x.id==id);
+cart.push(p);
+localStorage.setItem("cart",JSON.stringify(cart));
+load();
+}
+
+load();
+</script>
+
+</body>
+</html>
